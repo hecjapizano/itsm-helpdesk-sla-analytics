@@ -1,0 +1,8 @@
+# Datos confidenciales locales
+data/private/
+
+# Entorno virtual y cachés de Python
+.venv/
+__pycache__/
+*.pyc
+.env/
