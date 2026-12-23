@@ -1,4 +1,4 @@
-# ITSM SLA Analytics — Mesa de servicio TI
+# ITSM Helpdesk SLA Analytics — Mesa de servicio TI
 
 ![Python](https://img.shields.io/badge/Python-3.11+-3776AB?logo=python&logoColor=white)
 ![Streamlit](https://img.shields.io/badge/Streamlit-Dashboard-FF4B4B?logo=streamlit&logoColor=white)
@@ -6,6 +6,8 @@
 ![Pandas](https://img.shields.io/badge/Pandas-ETL-150458?logo=pandas&logoColor=white)
 
 Generador de datos sintéticos, ETL reproducible y dashboard interactivo en **Python + Streamlit + Plotly** para analizar la demanda y el cumplimiento de SLA de una mesa de servicio TI durante 24 meses (**3.003 tickets, 2024–2025**).
+
+**[Ver demo en vivo](https://itsm-appdesk-sla-analytics.streamlit.app/)**
 
 > **Datos 100 % sintéticos.** Ningún registro, volumen ni parámetro proviene de una organización real. El dataset se genera con `scripts/generate_synthetic.py` a partir de supuestos típicos de una mesa de ayuda corporativa, con patrones sembrados a propósito para practicar el análisis (ver [Origen de los datos](#origen-de-los-datos-generador-sintético)).
 
