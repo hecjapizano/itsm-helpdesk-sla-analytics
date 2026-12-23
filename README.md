@@ -76,7 +76,10 @@ El mismo análisis está recreado en **Power BI**, con la transformación en **P
 - **Modelo estrella:** `FactTickets` con cinco dimensiones (fecha, agente, categoría, prioridad y solicitante).
 - **Fechas con varios papeles:** radicación, vencimiento y solución sobre una sola `DimFecha`, con `USERELATIONSHIP` y un grupo de cálculo para cambiar la fecha de análisis.
 - **Medidas DAX:** % de SLA, variación contra el año anterior, mediana de horas de resolución y backlog semiaditivo.
+- **Seguridad de nivel de fila (RLS):** el rol dinámico `Jefe por Correo` muestra a cada jefe solo los tickets de su área, según una tabla de permisos y `USERPRINCIPALNAME()`.
 - **Publicación:** informe, panel y app con audiencias en el servicio Power BI (requiere inicio de sesión).
+
+**Cómo abrirlo:** descarga [`powerbi/ITSM_SLA.pbix`](powerbi/ITSM_SLA.pbix) y ábrelo con Power BI Desktop (creado con la versión de diciembre de 2026). Ya incluye los datos; al actualizar, los lee del CSV de este repositorio sin credenciales. Para probar el RLS, usa *Modeling → View as*, marca `Jefe por Correo` y *Other user* con `legal@example.com`: deben quedar 186 tickets. Los correos son ficticios.
 
 ---
 
@@ -159,6 +162,8 @@ python -m unittest discover tests      # corre las pruebas
 ├── data/
 │   ├── raw/                     # Bronze: CSV sintético
 │   └── processed/               # Silver/Gold Parquet
+├── powerbi/
+│   └── ITSM_SLA.pbix            # Informe y modelo de Power BI
 ├── scripts/
 │   └── generate_synthetic.py    # Generador de datos sintéticos
 ├── src/
