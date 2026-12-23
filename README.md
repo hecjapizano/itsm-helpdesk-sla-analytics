@@ -81,6 +81,10 @@ El mismo análisis está recreado en **Power BI**, con la transformación en **P
 
 **Cómo abrirlo:** descarga [`powerbi/ITSM_SLA.pbix`](powerbi/ITSM_SLA.pbix) y ábrelo con Power BI Desktop (creado con la versión de diciembre de 2026). Ya incluye los datos; al actualizar, los lee del CSV de este repositorio sin credenciales. Para probar el RLS, usa *Modeling → View as*, marca `Jefe por Correo` y *Other user* con `legal@example.com`: deben quedar 186 tickets. Los correos son ficticios.
 
+![Informe visto con el rol de RLS de Legal: 186 tickets](assets/powerbi_rls.png)
+
+*El mismo informe visto por la jefatura de Legal: solo aparecen los 186 tickets de su área.*
+
 ---
 
 ## Origen de los datos: generador sintético
