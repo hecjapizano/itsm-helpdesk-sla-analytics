@@ -61,6 +61,8 @@ El dashboard cubre ese problema con tres productos analíticos:
    ![Demanda y Pareto](assets/tab_pareto.png)
 3. **Gestión de riesgo** por categoría, prioridad y canal.
    ![Riesgo y SLA](assets/tab_sla.png)
+4. **Power BI** Panel recreado en Power BI usando DAX y ETL usando lenguaje M
+   ![Dashboard Power BI](assets/Dashboard PBI.png)
 
 Filtros globales: rango de fechas, prioridad, categoría y canal. La meta visual de SLA está configurada en `SLA_TARGET = 90.0`.
 
