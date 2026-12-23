@@ -4,6 +4,7 @@
 ![Streamlit](https://img.shields.io/badge/Streamlit-Dashboard-FF4B4B?logo=streamlit&logoColor=white)
 ![Plotly](https://img.shields.io/badge/Plotly-Visualización-3F4F75?logo=plotly&logoColor=white)
 ![Pandas](https://img.shields.io/badge/Pandas-ETL-150458?logo=pandas&logoColor=white)
+![Power BI](https://img.shields.io/badge/Power%20BI-DAX%20%2B%20M-F2C811)
 
 Generador de datos sintéticos, ETL reproducible y dashboard interactivo en **Python + Streamlit + Plotly** para analizar la demanda y el cumplimiento de SLA de una mesa de servicio TI durante 24 meses (**3.003 tickets, 2024–2025**).
 
@@ -61,10 +62,21 @@ El dashboard cubre ese problema con tres productos analíticos:
    ![Demanda y Pareto](assets/tab_pareto.png)
 3. **Gestión de riesgo** por categoría, prioridad y canal.
    ![Riesgo y SLA](assets/tab_sla.png)
-4. **Power BI** Panel recreado en Power BI usando DAX y ETL usando lenguaje M
-   ![Dashboard Power BI](assets/Dashboard PBI.png)
 
 Filtros globales: rango de fechas, prioridad, categoría y canal. La meta visual de SLA está configurada en `SLA_TARGET = 90.0`.
+
+---
+
+## Versión en Power BI
+
+El mismo análisis está recreado en **Power BI**, con la transformación en **Power Query (M)** y las métricas en **DAX**. Los resultados coinciden con los del dashboard de Streamlit: 3.003 tickets, 91,9 % de SLA y un backlog de 4.
+
+![Resumen Ejecutivo en Power BI](assets/powerbi_dashboard.png)
+
+- **Modelo estrella:** `FactTickets` con cinco dimensiones (fecha, agente, categoría, prioridad y solicitante).
+- **Fechas con varios papeles:** radicación, vencimiento y solución sobre una sola `DimFecha`, con `USERELATIONSHIP` y un grupo de cálculo para cambiar la fecha de análisis.
+- **Medidas DAX:** % de SLA, variación contra el año anterior, mediana de horas de resolución y backlog semiaditivo.
+- **Publicación:** informe, panel y app con audiencias en el servicio Power BI (requiere inicio de sesión).
 
 ---
 
@@ -143,7 +155,7 @@ python -m unittest discover tests      # corre las pruebas
 
 ```text
 .
-├── assets/                      # Capturas del dashboard
+├── assets/                      # Capturas de Streamlit y Power BI
 ├── data/
 │   ├── raw/                     # Bronze: CSV sintético
 │   └── processed/               # Silver/Gold Parquet
